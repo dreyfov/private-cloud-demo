@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>OblakON</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      padding: 24px;
+
+      background: #10131c;
+
+      color: #ffffff;
+
+      font-family: -apple-system, sans-serif;
+
+    }
+
+    header { margin: 25px 0 35px; }
+
+    h1 { font-size: 29px; margin-bottom: 8px; }
+
+    .subtitle { color: #9299aa; }
+
+    .storage {
+
+      background: #1d2433;
+
+      padding: 20px;
+
+      border-radius: 18px;
+
+      margin-bottom: 25px;
+
+    }
+
+    .storage h2 { font-size: 18px; }
+
+    .bar {
+
+      height: 7px;
+
+      background: #353d50;
+
+      border-radius: 10px;
+
+      margin-top: 15px;
+
+    }
+
+    .files {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 12px;
+
+    }
+
+    button {
+
+      background: #1d2433;
+
+      color: white;
+
+      border: 1px solid #30394c;
+
+      padding: 20px 10px;
+
+      border-radius: 16px;
+
+      font-size: 15px;
+
+      min-height: 100px;
+
+    }
+
+    button:active { background: #343e55; }
+
+    .icon {
+
+      display: block;
+
+      font-size: 27px;
+
+      margin-bottom: 12px;
+
+    }
+
+    .note {
+
+      color: #9299aa;
+
+      font-size: 12px;
+
+      margin-top: 28px;
+
+      line-height: 1.5;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>OblakON</h1>
+
+    <div class="subtitle">Твоё личное пространство</div>
+
+  </header>
+
+  <section class="storage">
+
+    <h2>Моё хранилище</h2>
+
+    <div>Пока нет загруженных файлов</div>
+
+    <div class="bar"></div>
+
+  </section>
+
+  <section class="files">
+
+    <button onclick="demo('Загрузка файлов появится в следующих версиях')">
+
+      <span class="icon">📤</span>
+
+      Загрузить файл
+
+    </button>
+
+    <button onclick="demo('Здесь будут твои фотографии')">
+
+      <span class="icon">📸</span>
+
+      Фотографии
+
+    </button>
+
+    <button onclick="demo('Здесь будут твои папки')">
+
+      <span class="icon">📁</span>
+
+      Мои папки
+
+    </button>
+
+    <button onclick="demo('Настройки появятся позже')">
+
+      <span class="icon">⚙️</span>
+
+      Настройки
+
+    </button>
+
+  </section>
+
+  <div class="note">
+
+    Первая демонстрационная версия OblakON.
+
+    Загрузка и хранение файлов пока не подключены.
+
+  </div>
+
+  <script>
+
+    const tg = window.Telegram.WebApp;
+
+    tg.ready();
+
+    tg.expand();
+
+    function demo(message) {
+
+      if (tg.showAlert) {
+
+        tg.showAlert(message);
+
+      } else {
+
+        alert(message);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
